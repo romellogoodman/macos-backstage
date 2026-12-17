@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^\\d+ multitouch device\\(s\\)$", "why": "MTDeviceCreateList no longer returns a list, so the symbol or its ownership rules changed." },
+    { "match": "^[1-9]\\d* multitouch device\\(s\\)$", "severity": "warn", "why": "No multitouch devices found. Expected on a Mac with no trackpad or Magic Mouse connected (a Mac mini, or a Mac in clamshell), otherwise MTDeviceCreateList is returning nothing." },
+    { "match": "^  built-in: (yes|no)$", "count": { "min": 1 }, "severity": "warn", "why": "No device was listed to inspect. Expected on a Mac with no trackpad, otherwise MTDeviceIsBuiltIn changed." },
+    { "match": "^\\d+ frames, up to \\d+ finger\\(s\\) at once$", "why": "The sample did not finish its summary line, so the run loop or MTDeviceStop failed." },
+    { "match": "^([0-9]+) frames,", "min": 1, "severity": "warn", "why": "No touch frames arrived. Expected if nobody touched the trackpad during the 5 seconds, otherwise MTRegisterContactFrameCallback or MTTouch's layout changed." }
+  ]
+}

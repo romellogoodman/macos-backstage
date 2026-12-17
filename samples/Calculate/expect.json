@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "^2\\+2 = 4 \\(ok 1\\)$", "why": "CalculatePerformExpression no longer evaluates basic arithmetic, so its signature or flags changed." },
+    { "match": "^sqrt\\(2\\)\\*10 = 14[.,]142\\d* \\(ok 1\\)$", "why": "Functions such as sqrt no longer evaluate, or the significant-digits argument is ignored." },
+    { "match": "^2\\^64 = 1[.,]8446\\d*e\\+19 \\(ok 1\\)$", "why": "Large numbers no longer come back in scientific notation." },
+    { "match": "^sin\\(pi/2\\) = 1 \\(ok 1\\)$", "why": "Constants like pi or trig functions are no longer understood." },
+    { "match": "^\\(1\\+2\\)\\*3/4 = 2[.,]25 \\(ok 1\\)$", "why": "Parentheses or operator precedence are no longer handled." },
+    { "absent": "\\(ok 0\\)", "why": "CalculatePerformExpression reported failure for an expression it used to accept." }
+  ]
+}

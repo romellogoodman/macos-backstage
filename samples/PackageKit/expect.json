@@ -1,0 +1,8 @@
+{
+  "rules": [
+    { "match": "^(\\d+) receipts$", "min": 1, "why": "PKReceipt +receiptsOnVolumeAtPath: returned no receipts. Every Mac that has ever installed a package should have some, so the class or method changed." },
+    { "match": "^\\d{4}-\\d\\d-\\d\\d  \\S+\\s+\\S+ \\(via ", "count": { "min": 1 }, "why": "Receipts exist but none printed an identifier, version and install date, so a PKReceipt property changed." },
+    { "absent": "^1970-01-01", "why": "PKReceipt -installDate returned nil or zero, so the date property changed." },
+    { "absent": "^\\S+  \\(null\\)", "why": "A receipt's packageIdentifier came back nil." }
+  ]
+}

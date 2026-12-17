@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "match": "^kTCCService\\w+\\s+(allowed|denied|not asked yet)$", "count": { "min": 6, "max": 6 }, "why": "TCCAccessPreflight did not give a valid 0, 1 or 2 answer for all six services, so the function or its result codes changed." },
+    { "absent": "^kTCCService\\w+\\s+\\?$", "why": "TCCAccessPreflight returned a value other than 0, 1 or 2." }
+  ]
+}

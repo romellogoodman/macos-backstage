@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^lock state: ([0-3]) \\(", "min": 0, "max": 3, "why": "MKBGetDeviceLockState returned a value outside 0 to 3, so the meaning of the states changed." },
+    { "match": "^lock state: \\d \\((unlocked|locked|locking|no passcode)\\)$", "why": "The lock state could not be read." },
+    { "match": "^lock state: 0 \\(unlocked\\)$", "severity": "warn", "why": "The Mac reports it is not unlocked while the script runs. Expected if the screen was locked or no passcode is set, otherwise MKBGetDeviceLockState is broken." },
+    { "match": "^unlocked since boot: yes$", "why": "MKBDeviceUnlockedSinceBoot says nobody has unlocked this Mac since boot, even though a user is running the sample." },
+    { "match": "^content protection: yes$", "severity": "warn", "why": "MKBDeviceSupportsContentProtection says no. Expected on Intel Macs without a T2 chip, otherwise the call changed." }
+  ]
+}

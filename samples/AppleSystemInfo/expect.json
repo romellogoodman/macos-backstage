@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "^marketing name: (?!nil$)\\S.*$", "why": "ASI_CopyComputerModelName(false) returned nil or an empty string." },
+    { "match": "^model identifier: [A-Za-z]+\\d+,\\d+$", "why": "ASI_CopyComputerModelName(true) no longer returns an identifier like Mac15,6." },
+    { "match": "^chip: (?!nil$)\\S.*$", "why": "ASI_CopyCPUKind returned nil or an empty string." },
+    { "match": "^memory: (?!nil )\\d+ ?[A-Z]B ", "why": "ASI_CopyCurrentRAMDescription no longer returns a size such as \"16 GB\"." },
+    { "match": "\\((\\d+) bytes\\)", "min": 1000000000, "why": "ASI_PhysicalMemorySize returned less than 1 GB or nothing, so its signature probably changed." },
+    { "absent": ": nil\\b", "why": "At least one AppleSystemInfo call returned nil." }
+  ]
+}

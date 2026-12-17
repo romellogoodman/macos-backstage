@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^pizza\\s+.*🍕", "why": "EMFEmojiSearchEngine no longer finds 🍕 for \"pizza\". The search engine or its locale data changed." },
+    { "match": "^celebrate\\s+.*🎉", "why": "A keyword search for \"celebrate\" no longer includes 🎉." },
+    { "match": "^cat\\s+.*🐱", "why": "A keyword search for \"cat\" no longer includes 🐱." },
+    { "match": "^rain\\s+.*(☔|🌧)", "why": "A keyword search for \"rain\" no longer includes rain emoji." },
+    { "absent": "^\\S+\\s*$", "why": "A query returned no results at all, so performStringQuery: is returning empty arrays." }
+  ]
+}

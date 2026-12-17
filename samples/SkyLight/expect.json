@@ -1,0 +1,8 @@
+{
+  "rules": [
+    { "match": "^connection [1-9]\\d*, active space [1-9]\\d*$", "why": "SLSMainConnectionID or SLSGetActiveSpace returned zero. Either the process has no window server connection or the symbols changed." },
+    { "match": "^display: [1-9]\\d* space\\(s\\), current \\d+$", "count": { "min": 1 }, "why": "SLSCopyManagedDisplaySpaces returned no displays, or its dictionary keys (Spaces, Current Space, ManagedSpaceID) changed." },
+    { "match": "^  space \\S+\\s+(desktop|full-screen app)$", "count": { "min": 1 }, "why": "No Spaces were listed, so the \"Spaces\" / \"ManagedSpaceID\" / \"type\" keys probably changed." },
+    { "match": "^(\\d+) windows on screen$", "min": 1, "severity": "warn", "why": "CoreGraphics lists no on-screen windows. Expected when the Mac has no active GUI session (such as over SSH), otherwise the public window list is restricted." }
+  ]
+}

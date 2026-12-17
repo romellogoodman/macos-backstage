@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^0x[0-9a-f]+  hello_backstage\\s+in \\S+$", "why": "CoreSymbolication no longer resolves a function in this process's own executable, so the CSSymbol struct-by-value ABI probably changed." },
+    { "match": "^0x[0-9a-f]+  printf\\s+in libsystem_c\\.dylib$", "why": "Symbols in system libraries are no longer resolved (or printf moved to another dylib)." },
+    { "match": "^0x[0-9a-f]+  dlopen\\s+in libdyld\\.dylib$", "why": "Symbols in the dyld shared cache are no longer resolved (or dlopen moved to another dylib)." },
+    { "match": "^0x[0-9a-f]+  main\\s+in \\S+$", "why": "Resolving an address inside a function no longer gives the function's name." },
+    { "absent": "\\s\\?\\s+in \\?$", "why": "An address resolved to no symbol and no owner, so CSSymbolicatorCreateWithPid or the lookup stopped working." }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^contains emoji: true$", "why": "CEMStringContainsEmoji no longer detects emoji in a plain string." },
+    { "match": "^ 🚀  ROCKET$", "why": "CEMEmojiTokenCopyName no longer returns the English name for 🚀. Locale data or the token API changed." },
+    { "match": "^ 🎉  PARTY POPPER$", "why": "CEMEmojiTokenCopyName no longer returns the English name for 🎉." },
+    { "match": "^ 🍕  SLICE OF PIZZA$", "why": "CEMEmojiTokenCopyName no longer returns the English name for 🍕." },
+    { "absent": "^ \\S+  \\?$", "why": "A token was created but its name came back nil." }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "rules": [
+    { "match": "^now playing info: \\d+ key\\(s\\)$", "why": "MRMediaRemoteGetNowPlayingInfo no longer calls back, or the symbol is gone." },
+    { "match": "^is playing: (yes|no)$", "why": "MRMediaRemoteGetNowPlayingApplicationIsPlaying no longer calls back, or the symbol is gone." },
+    { "absent": "^now playing info: [1-9]", "severity": "warn", "why": "MediaRemote returned now-playing data to an unsigned process, which it has not done since macOS 15.4. Apple may have reopened it, or media is playing and entitlements changed. Update the guide." }
+  ],
+  "knownLimited": "since macOS 15.4 MediaRemote answers only Apple-signed processes, so an empty result is expected."
+}

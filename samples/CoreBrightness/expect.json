@@ -1,0 +1,11 @@
+{
+  "rules": [
+    { "match": "^Night Shift supported: (yes|no)$", "why": "CBBlueLightClient +supportsBlueLightReduction stopped answering. The class was probably renamed." },
+    { "match": "^  enabled: (yes|no), active now: (yes|no), schedule: (off|sunset to sunrise|custom)$", "why": "-getBlueLightStatus: now fills a different struct layout, so the mode is out of range or garbage." },
+    { "match": "^  custom hours: ([01]\\d|2[0-3]):[0-5]\\d to ([01]\\d|2[0-3]):[0-5]\\d, warmth: [0-9.]+$", "why": "The schedule struct offsets changed, so the hours are no longer valid times." },
+    { "match": "warmth: ([0-9.]+)$", "min": 0, "max": 1, "why": "-getStrength: should return 0 to 1; anything else means the call changed." },
+    { "match": "^Night Shift supported: yes$", "severity": "warn", "why": "Night Shift is reported unsupported. Expected on old or external-display-only Macs, otherwise supportsBlueLightReduction is broken." },
+    { "match": "^keyboard \\d+: built-in (yes|no), backlight [0-9.]+, auto (on|off)$", "count": { "min": 1 }, "severity": "warn", "why": "No keyboard backlight found. Expected on Macs without a backlit keyboard (such as a Mac mini), otherwise KeyboardBrightnessClient stopped listing keyboards." },
+    { "match": "backlight ([0-9.]+),", "min": 0, "max": 1, "why": "-brightnessForKeyboard: should return 0 to 1." }
+  ]
+}

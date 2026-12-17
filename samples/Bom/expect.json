@@ -1,0 +1,8 @@
+{
+  "rules": [
+    { "match": "^\\s+\\./\\S+", "count": { "min": 1 }, "why": "BOMBomEnumeratorNext yielded no file paths, so the enumerator or BOMFSObjectPathName broke." },
+    { "match": ": (\\d+) files, ", "min": 1, "why": "The receipt opened but reported zero files, so BOMFSObjectType or the enumerator stopped working." },
+    { "match": ", ([0-9.]+) MB$", "min": 0.001, "why": "BOMFSObjectSize returns zero for every file, so its signature probably changed." },
+    { "absent": "could not open", "why": "BOMBomOpen failed on the first receipt in /var/db/receipts. Either this Mac has no installer receipts or Bom changed." }
+  ]
+}

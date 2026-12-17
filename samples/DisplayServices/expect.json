@@ -1,0 +1,8 @@
+{
+  "rules": [
+    { "match": "^can change brightness: (true|false)$", "why": "DisplayServicesCanChangeBrightness stopped returning a boolean, so its signature probably changed." },
+    { "match": "^brightness: ([0-9.]+) ", "min": 0, "max": 1, "why": "DisplayServicesGetBrightness should give a value from 0 to 1." },
+    { "match": "\\(error 0\\)$", "severity": "warn", "why": "DisplayServicesGetBrightness returned an error for the main display. Expected when the main display is external or has no brightness control, otherwise the call broke." },
+    { "match": "^can change brightness: true$", "severity": "warn", "why": "The main display cannot change brightness. Expected for most external monitors, otherwise the check broke." }
+  ]
+}

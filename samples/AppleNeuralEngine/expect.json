@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^has ANE: (yes|no)$", "why": "_ANEDeviceInfo +hasANE no longer answers. The class or selector was probably renamed or removed." },
+    { "match": "^engines: \\d+, cores: \\d+$", "why": "numANEs / numANECores stopped returning numbers." },
+    { "match": "^product: \\S+ \\S+", "why": "productName / buildVersion came back empty, so _ANEDeviceInfo is probably returning nothing." },
+    { "match": "^has ANE: yes$", "severity": "warn", "why": "This Mac reports no Neural Engine. Expected on Intel Macs and some VMs, otherwise hasANE is broken." },
+    { "match": "^architecture: (?!\\(null\\))\\S+, subtype: (?!\\(null\\))\\S+", "severity": "warn", "why": "The ANE architecture strings are empty. Expected without a Neural Engine, otherwise the class changed." }
+  ]
+}
