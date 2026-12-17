@@ -44,3 +44,7 @@ npm run samples    # compile, run and check every sample against samples/*/expec
 1. Write `samples/<Framework>/main.swift` (or `main.m`, `main.c`) and a `samples/<Framework>/expect.json` describing healthy output, then run `npm run samples <Framework>`.
 2. Write `guides/<Framework>.md` with the front matter used by the existing guides. In example output, replace anything specific to your Mac (model, serials, installed apps, settings, device IDs) with placeholders.
 3. `npm run build` and check the page.
+
+## License
+
+MIT for the code, guides and samples. The symbol names in `data/` are read from Apple's frameworks and belong to Apple.
