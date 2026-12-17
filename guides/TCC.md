@@ -3,6 +3,7 @@ title: Check privacy permissions without prompting
 framework: TCC
 blurb: Find out whether you already have Screen Recording, Accessibility, Camera and other permissions before you trigger the dialog.
 area: security-privacy
+tested: 27.2.1
 status: works
 sample: TCC/main.m
 sideEffects: None. Preflight never shows a prompt.

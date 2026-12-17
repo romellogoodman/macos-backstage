@@ -3,6 +3,7 @@ title: Read and set display brightness
 framework: DisplayServices
 blurb: The brightness slider's own API, for built-in displays and Apple's external displays.
 area: graphics-display
+tested: 27.2.1
 status: works
 sample: DisplayServices/main.swift
 sideEffects: None. The sample only reads. DisplayServicesSetBrightness changes the screen for real.

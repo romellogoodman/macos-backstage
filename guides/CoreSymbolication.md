@@ -3,6 +3,7 @@ title: Turn addresses into function names
 framework: CoreSymbolication
 blurb: Symbolicate any address in a process you can inspect. It powers sample, spindump and Instruments.
 area: developer-diagnostics
+tested: 27.2.1
 status: works
 sample: CoreSymbolication/main.c
 sideEffects: None.

@@ -3,6 +3,7 @@ title: Name every emoji in a string
 framework: CoreEmoji
 blurb: Emoji detection, names, skin-tone variants and search tokens, in plain C.
 area: input-accessibility
+tested: 27.2.1
 status: works
 sample: CoreEmoji/main.swift
 sideEffects: None.

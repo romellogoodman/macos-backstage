@@ -3,6 +3,7 @@ title: Check whether the Mac is locked
 framework: MobileKeyBag
 blurb: The data-protection lock state, which tells you if the Mac is locked, unlocked, or has been unlocked since boot.
 area: security-privacy
+tested: 27.2.1
 status: works
 sample: MobileKeyBag/main.c
 sideEffects: None.

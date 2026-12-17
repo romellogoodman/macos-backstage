@@ -3,6 +3,7 @@ title: Get the Mac's friendly name, chip and memory
 framework: AppleSystemInfo
 blurb: The friendly strings "About This Mac" shows for the model, chip and memory, without parsing sysctl.
 area: system-services
+tested: 27.2.1
 status: works
 sample: AppleSystemInfo/main.swift
 sideEffects: None.

@@ -157,7 +157,16 @@ function propertyDecl(name, attrs) {
 // ---------- load data ----------
 const index = JSON.parse(readFileSync(join(ROOT, "data/index.json"), "utf8"));
 const summaries = new Map();
-for (const f of readdirSync(join(ROOT, "data/summaries")).filter((f) => f.endsWith(".jsonl"))) {
+// batch-*.jsonl first, then <version>.jsonl in ascending version order, so the newest entry wins
+const versionParts = (f) => f.replace(/\.jsonl$/, "").split(".").map((n) => parseInt(n, 10) || 0);
+const compareVersions = (a, b) => {
+  const x = versionParts(a), y = versionParts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0);
+  return 0;
+};
+const summaryFiles = readdirSync(join(ROOT, "data/summaries")).filter((f) => f.endsWith(".jsonl"));
+const orderedSummaries = [...summaryFiles.filter((f) => f.startsWith("batch-")).sort(), ...summaryFiles.filter((f) => !f.startsWith("batch-")).sort(compareVersions)];
+for (const f of orderedSummaries) {
   for (const line of readFileSync(join(ROOT, "data/summaries", f), "utf8").split("\n")) {
     if (line.trim()) {
       const o = JSON.parse(line);
@@ -172,6 +181,12 @@ for (const f of readdirSync(join(ROOT, "guides")).filter((f) => f.endsWith(".md"
   const meta = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));
   guides.set(meta.framework, { ...meta, body: m[2] });
 }
+const changesDir = join(ROOT, "data/changes");
+const changes = (existsSync(changesDir) ? readdirSync(changesDir).filter((f) => f.endsWith(".json")) : [])
+  .map((f) => JSON.parse(readFileSync(join(changesDir, f), "utf8")))
+  .sort((a, b) => compareVersions(b.to.version + ".jsonl", a.to.version + ".jsonl")); // newest first
+const latest = changes[0];
+const newFrameworks = new Set(latest?.frameworks?.added ?? []);
 const names = new Set(index.map((d) => d.name));
 const usedBy = new Map();
 const frameworks = new Map();
@@ -201,6 +216,7 @@ const page = ({ title, description, body, path }) => `<!DOCTYPE html>
     <nav>
       <a href="/#guides"${path === "/" ? "" : ""}>Guides</a>
       <a href="/frameworks/"${path === "/frameworks/" ? ' aria-current="page"' : ""}>All frameworks</a>
+      ${changes.length ? `<a href="/changes/"${path.startsWith("/changes/") ? ' aria-current="page"' : ""}>What changed</a>` : ""}
       <a href="/about/"${path === "/about/" ? ' aria-current="page"' : ""}>About</a>
     </nav>
     <div class="search" data-search>
@@ -221,6 +237,56 @@ ${body}
 `;
 
 const usabilityTag = (u) => (u ? `<span class="tag tag-${u}" title="${esc(USABILITY[u][1])}">${esc(USABILITY[u][0])}</span>` : "");
+
+// ---------- what changed ----------
+const CAP = 100;
+const fwLink = (n) => (names.has(n) ? `<a href="/frameworks/${esc(n)}/">${esc(n)}</a>` : esc(n));
+const codeList = (items) => `<ul class="fnlist">${items.slice(0, CAP).map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul>${items.length > CAP ? `<p class="muted">and ${fmt(items.length - CAP)} more</p>` : ""}`;
+const methodGroups = (m) => Object.entries(m ?? {}).map(([cls, sels]) => ({ cls, sels }));
+const methodCount = (m) => Object.values(m ?? {}).reduce((n, a) => n + a.length, 0);
+const changeSize = (c) => (c.classesAdded?.length ?? 0) + (c.classesRemoved?.length ?? 0) + methodCount(c.methodsAdded) + methodCount(c.methodsRemoved) + (c.functionsAdded?.length ?? 0) + (c.functionsRemoved?.length ?? 0) + (c.swiftTypesAdded?.length ?? 0) + (c.swiftTypesRemoved?.length ?? 0);
+const plural = (n = 0, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+const changeSummary = (c) => {
+  const parts = [];
+  const add = (n, label) => n && parts.push(label);
+  add(c.classesAdded?.length, `${plural(c.classesAdded?.length, "class", "classes")} added`);
+  add(c.classesRemoved?.length, `${plural(c.classesRemoved?.length, "class", "classes")} removed`);
+  add(methodCount(c.methodsAdded), `${plural(methodCount(c.methodsAdded), "method", "methods")} added`);
+  add(methodCount(c.methodsRemoved), `${plural(methodCount(c.methodsRemoved), "method", "methods")} removed`);
+  add(c.functionsAdded?.length, `${plural(c.functionsAdded?.length, "C symbol", "C symbols")} added`);
+  add(c.functionsRemoved?.length, `${plural(c.functionsRemoved?.length, "C symbol", "C symbols")} removed`);
+  add(c.swiftTypesAdded?.length, `${plural(c.swiftTypesAdded?.length, "Swift type", "Swift types")} added`);
+  add(c.swiftTypesRemoved?.length, `${plural(c.swiftTypesRemoved?.length, "Swift type", "Swift types")} removed`);
+  return parts.join(", ");
+};
+const changeDetails = (c) => {
+  const block = (title, items) => (items?.length ? `<h4>${title} <span class="count">${fmt(items.length)}</span></h4>${codeList(items)}` : "");
+  const methods = (title, m) => {
+    const groups = methodGroups(m);
+    if (!groups.length) return "";
+    let left = CAP, shown = "";
+    for (const { cls, sels } of groups) {
+      if (left <= 0) break;
+      shown += `<p class="muted"><code>${esc(cls)}</code></p><ul class="fnlist">${sels.slice(0, left).map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul>`;
+      left -= sels.length;
+    }
+    const total = methodCount(m);
+    return `<h4>${title} <span class="count">${fmt(total)}</span></h4>${shown}${total > CAP ? `<p class="muted">and more, ${fmt(total)} in all</p>` : ""}`;
+  };
+  return block("Classes added", c.classesAdded) + block("Classes removed", c.classesRemoved) + block("C symbols added", c.functionsAdded) + block("C symbols removed", c.functionsRemoved) + block("Swift types added", c.swiftTypesAdded) + block("Swift types removed", c.swiftTypesRemoved) + methods("Methods added", c.methodsAdded) + methods("Methods removed", c.methodsRemoved);
+};
+const frameworkChangesHtml = (name) => {
+  if (!latest) return "";
+  const c = latest.changed?.[name];
+  const stopped = (latest.frameworks?.stoppedLoading ?? []).includes(name);
+  const started = (latest.frameworks?.startedLoading ?? []).includes(name);
+  if (!c && !stopped && !started) return "";
+  return `<section class="changes">
+      <h2>Changes in macOS ${esc(latest.to.version)}</h2>
+      ${stopped ? `<p>This framework no longer loads with dlopen as of macOS ${esc(latest.to.version)}.</p>` : ""}${started ? `<p>This framework now loads with dlopen as of macOS ${esc(latest.to.version)}.</p>` : ""}
+      ${c ? `<p>${esc(changeSummary(c))}, compared with macOS ${esc(latest.from.version)}.</p>${changeDetails(c)}` : ""}
+    </section>`;
+};
 
 // ---------- framework pages ----------
 const searchIndex = [];
@@ -252,6 +318,8 @@ for (const meta of index) {
   let lead = "";
   let guideHtml = "";
   if (g) {
+    const stale = g.tested && g.tested !== OS.version;
+    const testedLine = g.status === "works" ? `Sample tested on macOS ${esc(g.tested)}` : `Limited on macOS ${esc(g.tested)}`;
     const sampleFile = join(ROOT, "samples", g.sample);
     const lang = { ".swift": "swift", ".m": "objectivec", ".c": "c" }[extname(sampleFile)];
     const code = readFileSync(sampleFile, "utf8");
@@ -259,14 +327,15 @@ for (const meta of index) {
     guideHtml = `
 <section class="guide">
   <h2>${esc(g.title)}</h2>
-  <p class="tested ${g.status === "works" ? "ok" : "limited"}">${g.status === "works" ? `Sample tested on macOS ${esc(OS.version)}` : `Limited on macOS ${esc(OS.version)}`} · ${esc(g.sideEffects)}</p>
+  <p class="tested ${g.status === "works" ? "ok" : "limited"}">${testedLine} · ${esc(g.sideEffects)}</p>
+  ${stale ? `<p class="note">Sample last tested on macOS ${esc(g.tested)}; the symbols below are from macOS ${esc(OS.version)}.</p>` : ""}
   <div class="prose">${marked.parse(g.body)}</div>
   <h3 id="sample">Sample code</h3>
   <div class="sample">
     <div class="sample-bar"><span>${esc(g.sample.split("/").pop())}</span><button type="button" data-copy>Copy</button></div>
     <pre class="code"><code>${hljs.highlight(code, { language: lang }).value}</code></pre>
   </div>
-  <p class="note">Calls used in the sample were run on macOS ${esc(OS.version)} on Apple silicon. Other calls named on this page are described from their names and haven't been tested.</p>
+  <p class="note">Calls used in the sample were run on macOS ${esc(g.tested)} on Apple silicon. Other calls named on this page are described from their names and haven't been tested.</p>
 </section>`;
   } else if (s) {
     lead = `<p class="abstract">${inlineCode(s.summary)}</p>
@@ -281,10 +350,11 @@ for (const meta of index) {
 <div class="doc">
   <article class="doc-main">
     <nav class="crumbs"><a href="/frameworks/">Frameworks</a> › ${esc(meta.name)}</nav>
-    <p class="kind">Private framework</p>
+    <p class="kind">Private framework${newFrameworks.has(meta.name) ? ` <span class="tag tag-new">New in macOS ${esc(latest.to.version)}</span>` : ""}</p>
     <h1>${esc(meta.name)}</h1>
     ${lead}
     ${guideHtml}
+    ${frameworkChangesHtml(meta.name)}
     <section class="topics" data-framework="${esc(meta.name)}">
       <h2>Symbols</h2>
       ${meta.counts.classes + functions.length + swiftTypes.length > 0 ? `<input class="filter" type="search" placeholder="Filter symbols" aria-label="Filter symbols">` : `<p>This framework exports no classes, functions or Swift types${d.hasBinary ? "" : " (no binary was found for it)"}.</p>`}
@@ -327,11 +397,12 @@ write(
   <h1>Backstage</h1>
   <p class="hero-sub">The ${fmt(index.length)} private frameworks inside macOS ${esc(OS.version)}: every class, method and function they expose, with tested guides to the ones worth trying.</p>
   <p class="stats">${fmt(totals.classes)} classes · ${fmt(totals.methods)} methods · ${fmt(totals.functions)} C symbols · ${fmt(totals.swiftTypes)} Swift types</p>
+  ${latest ? `<p class="stats"><a href="/changes/${esc(latest.to.version)}/">What changed in macOS ${esc(latest.to.version)}</a></p>` : ""}
 </section>
 
 <section class="home-section" id="guides">
   <h2>Guides</h2>
-  <p class="section-sub">Each one has sample code that was compiled and run on macOS ${esc(OS.version)}.</p>
+  <p class="section-sub">Each one has sample code that was compiled and run on the macOS version listed on its page.</p>
   <ul class="guide-list">
     ${guideList
       .map(
@@ -365,7 +436,7 @@ const allList = index
   .map((d) => {
     const s = summaries.get(d.name);
     const g = guides.get(d.name);
-    return `<li data-name="${esc(d.name)}"><a href="/frameworks/${esc(d.name)}/">${esc(d.name)}</a>${g ? ' <span class="tag tag-guide">Guide</span>' : ""} ${usabilityTag(s?.usability)}<p>${inlineCode(g ? g.blurb : s?.summary ?? "")}</p></li>`;
+    return `<li data-name="${esc(d.name)}"><a href="/frameworks/${esc(d.name)}/">${esc(d.name)}</a>${g ? ' <span class="tag tag-guide">Guide</span>' : ""}${newFrameworks.has(d.name) ? ' <span class="tag tag-new">New</span>' : ""} ${usabilityTag(s?.usability)}<p>${inlineCode(g ? g.blurb : s?.summary ?? "")}</p></li>`;
   })
   .join("");
 write(
@@ -395,6 +466,53 @@ write(
   }),
 );
 
+// ---------- changes ----------
+if (changes.length) {
+  const totalsLine = (t) => {
+    const parts = [
+      [t.frameworksAdded, "framework", "frameworks", "added"], [t.frameworksRemoved, "framework", "frameworks", "removed"],
+      [t.classesAdded, "class", "classes", "added"], [t.classesRemoved, "class", "classes", "removed"],
+      [t.methodsAdded, "method", "methods", "added"], [t.methodsRemoved, "method", "methods", "removed"],
+      [t.functionsAdded, "C symbol", "C symbols", "added"], [t.functionsRemoved, "C symbol", "C symbols", "removed"],
+      [t.swiftTypesAdded, "Swift type", "Swift types", "added"], [t.swiftTypesRemoved, "Swift type", "Swift types", "removed"],
+    ].filter(([n]) => n);
+    return parts.length ? parts.map(([n, one, many, verb]) => `${plural(n, one, many)} ${verb}`).join(" · ") : "No differences found";
+  };
+  write("changes/index.html", page({
+    title: "What changed · Backstage",
+    description: "What changed in the private frameworks between macOS versions.",
+    path: "/changes/",
+    body: `
+<div class="browse">
+  <h1>What changed</h1>
+  <p class="inferred">Differences between the symbols found in two macOS versions. Each page compares one version with the one before it.</p>
+  <ul class="fw-list">${changes.map((c) => `<li><a href="/changes/${esc(c.to.version)}/">macOS ${esc(c.from.version)} → ${esc(c.to.version)}</a><p>${esc(totalsLine(c.totals ?? {}))}</p></li>`).join("")}</ul>
+</div>`,
+  }));
+  for (const c of changes) {
+    const fw = c.frameworks ?? {};
+    const linkList = (title, list, link = true) => (list?.length ? `<h3>${title} <span class="count">${fmt(list.length)}</span></h3><ul class="fnlist">${list.slice(0, CAP).map((n) => `<li>${link ? fwLink(n) : esc(n)}</li>`).join("")}</ul>${list.length > CAP ? `<p class="muted">and ${fmt(list.length - CAP)} more</p>` : ""}` : "");
+    const changedList = Object.entries(c.changed ?? {}).map(([n, v]) => [n, v, changeSize(v)]).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
+    write(`changes/${c.to.version}/index.html`, page({
+      title: `What changed in macOS ${c.to.version} · Backstage`,
+      description: `Private frameworks added, removed and changed between macOS ${c.from.version} and ${c.to.version}.`,
+      path: "/changes/x",
+      body: `
+<div class="browse">
+  <nav class="crumbs"><a href="/changes/">What changed</a> › macOS ${esc(c.to.version)}</nav>
+  <h1>What changed in macOS ${esc(c.to.version)}</h1>
+  <p>Compared with macOS ${esc(c.from.version)} (${esc(c.from.build)}). This is macOS ${esc(c.to.version)} (${esc(c.to.build)}).</p>
+  <p class="stats">${esc(totalsLine(c.totals ?? {}))}</p>
+  ${linkList("Frameworks added", fw.added)}
+  ${linkList("Frameworks removed", fw.removed, false)}
+  ${linkList("Frameworks that no longer load with dlopen", fw.stoppedLoading)}
+  ${linkList("Frameworks that now load with dlopen", fw.startedLoading)}
+  ${changedList.length ? `<h2>Changed frameworks <span class="count">${fmt(changedList.length)}</span></h2><p class="muted">Largest changes first.</p><div class="symlist">${changedList.slice(0, CAP).map(([n, v, size]) => `<details class="sym"><summary>${fwLink(n)} <span class="muted">${esc(changeSummary(v))}</span></summary><div class="members">${changeDetails(v)}</div></details>`).join("")}</div>${changedList.length > CAP ? `<p class="muted">and ${fmt(changedList.length - CAP)} more</p>` : ""}` : ""}
+</div>`,
+    }));
+  }
+}
+
 // ---------- about ----------
 write(
   "about/index.html",
@@ -412,7 +530,7 @@ write(
   <h3>Descriptions: inferred</h3>
   <p>The one- or two-sentence description on most pages was written by a language model that saw only the symbol names. These descriptions are labelled as inferred. Treat them as a hint about where to look, not as documentation.</p>
   <h3>Guides: tested</h3>
-  <p>${guides.size} frameworks have a guide with sample code that was compiled and run on macOS ${esc(OS.version)} on Apple silicon. Each guide notes which calls were tested and which are only described from their names. Example output has machine-specific values replaced with placeholders.</p>
+  <p>${guides.size} frameworks have a guide with sample code that was compiled and run on Apple silicon, on the macOS version each guide lists. Each guide notes which calls were tested and which are only described from their names. Example output has machine-specific values replaced with placeholders.</p>
   <h2>Before you use a private API</h2>
   <ul>
     <li>Apps that call private APIs are rejected from the Mac App Store.</li>

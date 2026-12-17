@@ -3,6 +3,7 @@ title: Now Playing, and why it went quiet
 framework: MediaRemote
 blurb: The system's Now Playing hub. Until macOS 15.4, any app could read the current track and send play/pause. Now it mostly answers Apple's own processes.
 area: media-audio
+tested: 27.2.1
 status: limited
 sample: MediaRemote/main.m
 sideEffects: None. The sample only reads.
@@ -12,7 +13,7 @@ MediaRemote is the hub behind the Now Playing widget, the media keys and AirPlay
 
 **Since macOS 15.4 that no longer works for third-party processes.** The calls still succeed, but the data comes back empty.
 
-## What the test showed on macOS 27
+## What the test showed
 
 ```
 now playing info: 0 key(s)

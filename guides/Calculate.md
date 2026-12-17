@@ -3,6 +3,7 @@ title: Evaluate math like Spotlight does
 framework: Calculate
 blurb: The expression engine behind Spotlight and the Calculator app, as one C call.
 area: system-services
+tested: 27.2.1
 status: works
 sample: Calculate/main.swift
 sideEffects: None.

@@ -3,6 +3,7 @@ title: Read a package's bill of materials
 framework: Bom
 blurb: List every file an installer package put on disk, with its size, using the format behind lsbom.
 area: files-storage
+tested: 27.2.1
 status: works
 sample: Bom/main.c
 sideEffects: None. The sample opens the file read-only.

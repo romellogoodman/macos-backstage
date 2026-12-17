@@ -123,6 +123,7 @@ pre.code { background: var(--code-bg); padding: 16px 18px; border-radius: 12px; 
 .tag-callable { color: var(--ok); }
 .tag-entitled { color: var(--warn); }
 .tag-guide { color: var(--link); }
+.tag-new { color: var(--ok); }
 
 /* browse */
 .browse { max-width: 980px; margin: 0 auto; padding: 48px 22px 64px; }
@@ -133,7 +134,7 @@ pre.code { background: var(--code-bg); padding: 16px 18px; border-radius: 12px; 
 .fw-list { list-style: none; padding: 0; margin: 0; }
 .fw-list li { padding: 12px 0; border-top: 1px solid var(--rule); }
 .fw-list li > a { font-weight: 600; }
-.fw-list.hide-usability .tag:not(.tag-guide) { display: none; }
+.fw-list.hide-usability .tag:not(.tag-guide):not(.tag-new) { display: none; }
 .fw-list p { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
 
 .about { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }

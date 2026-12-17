@@ -3,6 +3,7 @@ title: Read raw finger data from the trackpad
 framework: MultitouchSupport
 blurb: Every finger on the trackpad, 100+ times a second, with position, size, pressure and angle.
 area: input-accessibility
+tested: 27.2.1
 status: works
 sample: MultitouchSupport/main.m
 sideEffects: None. It reads touches while running and doesn't block normal clicks or gestures.
@@ -18,7 +19,7 @@ Tools such as BetterTouchTool, and many trackpad-as-instrument experiments, are 
 2. `MTRegisterContactFrameCallback(device, callback)` registers a C function that receives `(device, touches, count, timestamp, frame)`.
 3. `MTDeviceStart(device, 0)` starts the stream; `MTDeviceStop` ends it.
 
-Each touch carries a normalized position (0–1 on both axes, origin bottom-left), velocity, size, angle and ellipse axes. The struct layout isn't published anywhere. The one in the sample comes from long-standing open-source projects and matched real data on macOS 27.
+Each touch carries a normalized position (0–1 on both axes, origin bottom-left), velocity, size, angle and ellipse axes. The struct layout isn't published anywhere. The one in the sample comes from long-standing open-source projects and matched real data when the sample was tested.
 
 ## Example output
 

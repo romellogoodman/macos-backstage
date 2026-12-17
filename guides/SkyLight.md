@@ -3,6 +3,7 @@ title: List Spaces and talk to the window server
 framework: SkyLight
 blurb: The client library for WindowServer. Mission Control, Spaces, window levels and moving other apps' windows all go through it.
 area: windows-ui
+tested: 27.2.1
 status: works
 sample: SkyLight/main.m
 sideEffects: None. The sample only reads.

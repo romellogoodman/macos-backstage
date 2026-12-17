@@ -3,6 +3,7 @@ title: Search emoji by keyword
 framework: EmojiFoundation
 blurb: Type "celebrate", get 🎉🥳👏. The search behind the Character Viewer, in two lines.
 area: input-accessibility
+tested: 27.2.1
 status: works
 sample: EmojiFoundation/main.m
 sideEffects: None. The sample searches without recording usage, which only the didUseEmoji… methods do.

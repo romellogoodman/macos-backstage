@@ -3,6 +3,7 @@ title: List installed packages
 framework: PackageKit
 blurb: Every .pkg ever installed on the volume: its ID, version, install date, and which process installed it.
 area: files-storage
+tested: 27.2.1
 status: works
 sample: PackageKit/main.m
 sideEffects: None.

@@ -3,6 +3,7 @@ title: Read Night Shift and keyboard backlight
 framework: CoreBrightness
 blurb: The engine behind Night Shift, True Tone, auto-brightness and the keyboard backlight.
 area: graphics-display
+tested: 27.2.1
 status: works
 sample: CoreBrightness/main.m
 sideEffects: None. The sample only reads. The set… methods change real settings.

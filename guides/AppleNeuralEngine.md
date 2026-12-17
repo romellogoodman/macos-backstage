@@ -3,6 +3,7 @@ title: Inspect the Neural Engine
 framework: AppleNeuralEngine
 blurb: Whether this Mac has a Neural Engine, how many cores it has, and which generation it is.
 area: ai-ml
+tested: 27.2.1
 status: works
 sample: AppleNeuralEngine/main.m
 sideEffects: None.

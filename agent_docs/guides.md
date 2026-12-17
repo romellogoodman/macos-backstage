@@ -5,7 +5,7 @@ A guide is a page section for one framework, backed by a sample that was actuall
 ## Files
 
 - `samples/<Framework>/main.swift|main.m|main.c` – self-contained; `dlopen` the framework by absolute path, `dlsym`/`NSClassFromString` everything, declare private interfaces locally. First lines: a one-line comment saying what it does, then how to build/run it.
-- `guides/<Framework>.md` – front matter is parsed by `scripts/build.mjs` (simple `key: value` lines): `title`, `framework`, `blurb`, `area`, `status` (`works` | `limited`), `sample` (path under `samples/`), `sideEffects`. Body is Markdown; sections used so far: How it works, Calls worth knowing, Example output, Caveats, Going further.
+- `guides/<Framework>.md` – front matter is parsed by `scripts/build.mjs` (simple `key: value` lines): `title`, `framework`, `blurb`, `area`, `tested` (macOS version the sample last passed on), `status` (`works` | `limited`), `sample` (path under `samples/`), `sideEffects`. Body is Markdown; sections used so far: How it works, Calls worth knowing, Example output, Caveats, Going further.
 
 ## Before it counts as tested
 
