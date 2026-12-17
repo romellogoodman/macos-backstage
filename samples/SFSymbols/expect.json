@@ -1,0 +1,14 @@
+{
+  "rules": [
+    { "match": "^version string: .*CoreGlyphs-\\d+$", "why": "SFSymbolsVersionString is no longer a C string in the expected format (or the symbol moved)." },
+    { "match": "^public symbols \\(symbol order\\): (\\d+)$", "min": 3000, "max": 100000, "why": "kCoreGlyphsSymbolOrder should be an array of thousands of names." },
+    { "match": "^private symbols: (\\d+)$", "min": 1, "max": 100000, "why": "kCoreGlyphsPrivateSymbolOrder should list the private symbols." },
+    { "match": "^name aliases: (\\d+)$", "min": 1, "max": 100000, "why": "kCoreGlyphsNameAliases should be a non-empty dictionary." },
+    { "match": "^names containing \"wifi\":\\n(  \\S+\\n)+  \\.\\.\\. \\d+ in total$", "why": "Searching the symbol order for \"wifi\" found nothing." },
+    { "match": "^  star\\.fill +-> star\\.fill$", "why": "SFSSymbolAssetInfo +infoForName:allowsPrivate:locale: no longer resolves a plain symbol name." },
+    { "match": "^  nope\\.nope +-> \\(nil\\)$", "why": "An unknown name should give nil from +infoForName:allowsPrivate:locale:." },
+    { "match": "^  fill variant of cloud\\.sun\\.rain: cloud\\.sun\\.rain\\.fill$", "severity": "warn", "why": "kCoreGlyphsNoFillToFill changed shape or the example symbol was renamed." },
+    { "match": "^aliases that resolve to their target: (\\d+) of \\1$", "why": "Some aliases in kCoreGlyphsNameAliases no longer resolve to their target through SFSSymbolAssetInfo." },
+    { "match": "^asset bundles: CoreGlyphs\\.bundle, CoreGlyphsPrivate\\.bundle$", "why": "SFSCoreGlyphsBundle +public / +private no longer return the two glyph bundles." }
+  ]
+}

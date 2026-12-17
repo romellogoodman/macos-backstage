@@ -1,0 +1,13 @@
+{
+  "rules": [
+    { "match": "^file +displayName=note\\.txt type=public\\.plain-text folder=no package=no valid=yes$", "why": "FINode +fiNodeFromURL: no longer describes a plain text file correctly." },
+    { "match": "^folder +displayName=folder type=public\\.folder folder=yes package=no valid=yes$", "why": "FINode no longer reports a directory as a folder." },
+    { "match": "^package +displayName=\\S+ type=com\\.apple\\.application-bundle folder=no package=yes valid=yes$", "why": "FINode no longer reports an .app bundle as a package." },
+    { "match": "^tag xattr written: yes", "why": "The scratch file under /private/tmp could not be tagged, so the sample's setup failed." },
+    { "match": "^  6 -> Red$", "why": "FITag colour index 6 is no longer Red; the Finder tag colour numbering changed." },
+    { "match": "^  [0-7] -> (None|Gray|Green|Purple|Blue|Yellow|Red|Orange)$", "count": { "min": 8, "max": 8 }, "why": "FITag descriptions no longer spell out a colour for indices 0 to 7." },
+    { "match": "^toDictionary keys: TagColor, TagName$", "why": "-toDictionary on FITag changed its keys." },
+    { "match": "^cloudDictionary keys: l, n$", "severity": "warn", "why": "-cloudDictionary on FITag changed its keys." },
+    { "match": "^round trip equal: yes$", "why": "+tagFromDictionary: no longer rebuilds an equal tag from -toDictionary." }
+  ]
+}

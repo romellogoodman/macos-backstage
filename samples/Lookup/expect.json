@@ -1,0 +1,13 @@
+{
+  "rules": [
+    { "match": "^flew +-> \"flew\"$", "why": "tokenRangeForString:range:options: no longer returns a single word for a plain word." },
+    { "match": "^don't +-> \"don't\"$", "why": "The term for a contraction is no longer the whole word, apostrophe included." },
+    { "match": "^March +-> \"March\"$", "severity": "warn", "why": "Look Up now includes the day or year with the month name." },
+    { "match": "^Cook +-> \"Tim Cook\"$", "severity": "warn", "why": "Person names are no longer joined into one term. Depends on the language model on this Mac." },
+    { "match": "^Francisco +-> \"San Francisco\"$", "severity": "warn", "why": "Place names are no longer joined into one term. Depends on the language model on this Mac." },
+    { "match": "^Gate +-> \"Golden Gate Bridge\"$", "severity": "warn", "why": "Landmark names are no longer joined into one term. Depends on the language model on this Mac." },
+    { "match": "^selection \"visited San\" -> \"visited San\"$", "why": "An existing selection is no longer returned unchanged." },
+    { "match": "^  \\[0\\] -> \"東京\"$", "severity": "warn", "why": "The Japanese tokenizer no longer splits 東京 off first." },
+    { "absent": "Unhandled exception", "why": "Lookup raised an exception inside tokenRangeForString:range:options: (a range past the end of the string, or a changed signature)." }
+  ]
+}

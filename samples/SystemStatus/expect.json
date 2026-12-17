@@ -1,0 +1,11 @@
+{
+  "rules": [
+    { "match": "^descriptors found: (\\d+) of \\1$", "why": "Some STBackgroundActivityIdentifier constants are missing or have no visual descriptor." },
+    { "absent": "symbol not found", "why": "An STBackgroundActivityIdentifier… export was renamed or removed." },
+    { "match": "^(Recording|InCall|ScreenSharing|WebRTCCapture) +\\S+ +pulse +\\S+ / ", "count": { "min": 4, "max": 4 }, "why": "The recording, call and screen-sharing indicators no longer ask to pulse, or their descriptors changed shape." },
+    { "match": "^Recording +Recording +pulse +mic\\.fill / ", "severity": "warn", "why": "The Recording indicator no longer uses the mic.fill symbol." },
+    { "match": "^CallRinging +\\S+ +ring ", "severity": "warn", "why": "CallRinging no longer prefersToRing." },
+    { "match": "^  STBatteryStatusDomain +(no data|data received)$", "why": "STBatteryStatusDomain could not be created from STDefaultStatusDomainServerHandle." },
+    { "match": "^  STBackgroundActivitiesStatusDomain +(no data|data received)$", "why": "STBackgroundActivitiesStatusDomain could not be created from STDefaultStatusDomainServerHandle." }
+  ]
+}

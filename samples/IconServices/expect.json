@@ -1,0 +1,13 @@
+{
+  "rules": [
+    { "match": "^finder-by-bundle-id +256x256 px, opaque +\\d+%", "why": "Rendering the Finder icon through ISBundleIdentifierIcon at 64 pt @2x no longer yields a 256 px image." },
+    { "match": "^finder-16pt-1x +16x16 px", "why": "The completion-based render no longer returns the requested pixel size (16 pt @1x should be 16 px)." },
+    { "match": "^finder-512pt-2x +1024x1024 px", "why": "The completion-based render no longer returns the requested pixel size (512 pt @2x should be 1024 px)." },
+    { "match": "^(type-png|type-pdf|generic-document|generic-application|unknown-bundle-id) +256x256 px", "count": { "min": 5, "max": 5 }, "why": "One of the type / generic / fallback icons did not render." },
+    { "match": "opaque +(\\d+)%", "min": 40, "max": 100, "why": "A rendered icon is nearly empty. It should cover most of its canvas." },
+    { "absent": "no image", "why": "getCGImageForImageDescriptor:completion: returned nil or timed out." },
+    { "absent": "could not write", "why": "Writing a PNG to /private/tmp failed." },
+    { "match": "^wrote PNGs to /private/tmp/backstage-iconservices$", "why": "The sample did not reach the end." },
+    { "match": "^safari-by-app-url +256x256 px", "severity": "warn", "why": "No app at /Applications/Safari.app on this Mac, so the bundle-URL case rendered a fallback or failed." }
+  ]
+}

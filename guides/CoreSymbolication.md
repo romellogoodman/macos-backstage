@@ -31,4 +31,4 @@ Every object is a `CSTypeRef`, a struct of two pointers passed by value.
 
 ## Caveats
 
-Symbolicating *other* processes needs the right to inspect them. In practice that means running as root, or the target allowing debugging. `CSSymbolicatorCreateWithPath` works on a binary on disk without running it. Source line info (`CSSourceInfo…`) only exists if the binary has debug symbols.
+Symbolicating *other* processes needs the right to inspect them. In practice that means running as root, or the target allowing debugging. `CSSymbolicatorCreateWithPathAndArchitecture` looks like the way to symbolicate a binary on disk without running it (described from its name; not tested here). Source line info (`CSSourceInfo…`) only exists if the binary has debug symbols.

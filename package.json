@@ -10,7 +10,8 @@
     "samples": "node scripts/run-samples.mjs",
     "snapshot": "node scripts/snapshot.mjs",
     "diff": "node scripts/diff.mjs",
-    "summarize": "node scripts/summarize.mjs"
+    "summarize": "node scripts/summarize.mjs",
+    "check-guides": "node scripts/check-guides.mjs"
   },
   "devDependencies": {
     "highlight.js": "^11.11.1",
