@@ -1,0 +1,1 @@
+{"name":"StoreServices","bundleId":"com.apple.storeservices","version":"1","hasBinary":true,"loaded":true,"loadError":null,"linked":["Foundation"],"counts":{"classes":1,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[{"name":"SSOSXHusk","super":"NSObject","protocols":[],"properties":[],"instanceMethods":[],"classMethods":[]}],"swift":[]}

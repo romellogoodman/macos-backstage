@@ -1,0 +1,1 @@
+{"name":"SecurityTokend","bundleId":"com.apple.securitytokend","version":"4.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Security"],"counts":{"classes":0,"methods":0,"functions":1,"swiftTypes":0},"functions":["SecTokendMain"],"classes":[],"swift":[]}

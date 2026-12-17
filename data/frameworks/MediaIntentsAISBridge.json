@@ -1,0 +1,1 @@
+{"name":"MediaIntentsAISBridge","bundleId":"com.apple.siri.MediaIntentsAISBridge","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["AppIntentsServices","MediaIntents","_MediaIntents_AppIntents"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

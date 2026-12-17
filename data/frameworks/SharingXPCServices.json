@@ -1,0 +1,1 @@
+{"name":"SharingXPCServices","bundleId":"com.apple.SharingXPCServices","version":"2131.21.31.1.3","hasBinary":true,"loaded":true,"loadError":null,"linked":[],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["SharingXPCServicesVersionNumber","SharingXPCServicesVersionString"],"classes":[],"swift":[]}

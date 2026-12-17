@@ -1,0 +1,1 @@
+{"name":"GCoreFramework","bundleId":"com.apple.GCoreFramework","version":"1071.40.9","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Foundation"],"counts":{"classes":0,"methods":0,"functions":1,"swiftTypes":0},"functions":["create_gcore_with_options"],"classes":[],"swift":[]}

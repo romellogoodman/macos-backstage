@@ -1,0 +1,1 @@
+{"name":"FamilyControlsSlotSupport","bundleId":"com.apple.FamilyControlsSlotSupport","version":"1","hasBinary":true,"loaded":true,"loadError":null,"linked":["Foundation"],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["FamilyControlsSlotSupportVersionNumber","FamilyControlsSlotSupportVersionString"],"classes":[],"swift":[]}

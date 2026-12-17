@@ -1,0 +1,1 @@
+{"name":"caulk","bundleId":"com.apple.audio.caulk","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Foundation"],"counts":{"classes":0,"methods":0,"functions":5,"swiftTypes":0},"functions":["CAAssertRtn","CAVerboseAbort","caulk_simd_get_byte_width","caulk_simd_query_support","g_caulk_simd_support"],"classes":[],"swift":[]}

@@ -1,0 +1,1 @@
+{"name":"shared_cache_page_prewarming","bundleId":"com.apple.shared-cache-page-prewarming","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Foundation","RunningBoardServices"],"counts":{"classes":0,"methods":0,"functions":1,"swiftTypes":0},"functions":["prewarm_for_launch"],"classes":[],"swift":[]}

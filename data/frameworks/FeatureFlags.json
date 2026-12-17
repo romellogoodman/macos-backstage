@@ -1,0 +1,1 @@
+{"name":"FeatureFlags","bundleId":"com.apple.FeatureFlags","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":[],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":1},"functions":[],"classes":[],"swift":[{"name":"(global)","kind":"type","members":["isFeatureEnabled(_:)"]},{"name":"FeatureFlagsKey","kind":"protocol","members":[]}]}

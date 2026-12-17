@@ -1,0 +1,1 @@
+{"name":"AGXGPURawCounter","bundleId":"com.apple.AGXGPURawCounter","version":"362.5.1","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Foundation","IOGPU","IOKit"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

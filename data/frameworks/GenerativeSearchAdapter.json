@@ -1,0 +1,1 @@
+{"name":"GenerativeSearchAdapter","bundleId":"com.apple.GenerativeSearchAdapter--Legacy-","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreSpotlight","GRDBInternal","HybridSearch"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

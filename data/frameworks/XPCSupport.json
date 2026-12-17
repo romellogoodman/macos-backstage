@@ -1,0 +1,1 @@
+{"name":"XPCSupport","bundleId":"com.apple.xpc.XPCSupport","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":[],"counts":{"classes":0,"methods":0,"functions":4,"swiftTypes":0},"functions":["xpc_support_check_token","xpc_support_copy_bundle_path","xpc_support_evaluate_connection","xpc_support_relax_roleaccount_policy"],"classes":[],"swift":[]}

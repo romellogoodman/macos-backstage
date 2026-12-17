@@ -1,0 +1,1 @@
+{"name":"SpeechRuntime","bundleId":"com.apple.SpeechRuntime","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["AssistantServices","Foundation"],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["SpeechRuntimeVersionNumber","SpeechRuntimeVersionString"],"classes":[],"swift":[]}

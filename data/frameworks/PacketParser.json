@@ -1,0 +1,1 @@
+{"name":"PacketParser","bundleId":"com.apple.clitest.PacketParser","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":[],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["PacketParserVersionNumber","PacketParserVersionString"],"classes":[],"swift":[]}

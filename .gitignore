@@ -1,0 +1,8 @@
+# Local-only: raw dumps and intermediate files
+data/raw/
+data/digests/
+# Sample output comes from whatever Mac ran it (installed apps, permissions, devices) — never commit it
+samples/**/output.txt
+dist/
+node_modules/
+.DS_Store

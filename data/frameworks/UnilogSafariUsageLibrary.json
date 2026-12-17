@@ -1,0 +1,1 @@
+{"name":"UnilogSafariUsageLibrary","bundleId":"com.apple.UnilogSafariUsageLibrary","version":null,"hasBinary":true,"loaded":true,"loadError":null,"linked":["Dendrite","UnilogSafariSearchLibrary"],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["UnilogSafariUsageLibraryVersionNumber","UnilogSafariUsageLibraryVersionString"],"classes":[],"swift":[]}

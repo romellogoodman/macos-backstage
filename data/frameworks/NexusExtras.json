@@ -1,0 +1,1 @@
+{"name":"NexusExtras","bundleId":"com.apple.NexusExtras","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["Foundation"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":1},"functions":[],"classes":[],"swift":[{"name":"NXExtras","kind":"type","members":[]}]}

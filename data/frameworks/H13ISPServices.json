@@ -1,0 +1,1 @@
+{"name":"H13ISPServices","bundleId":"com.apple.H13ISPServices","version":"11.4","hasBinary":true,"loaded":true,"loadError":null,"linked":["CMCapture","CoreFoundation","ImageIO"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

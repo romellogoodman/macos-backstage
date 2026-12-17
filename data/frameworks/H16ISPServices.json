@@ -1,0 +1,1 @@
+{"name":"H16ISPServices","bundleId":"com.apple.H16ISPServices","version":"6.105","hasBinary":true,"loaded":true,"loadError":null,"linked":["CMCaptureCore","CMCaptureDevice","CoreFoundation","CoreGraphics","CoreMedia","ImageIO","Tightbeam"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

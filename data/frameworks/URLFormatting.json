@@ -1,0 +1,1 @@
+{"name":"URLFormatting","bundleId":"com.apple.URLFormatting","version":"317","hasBinary":true,"loaded":true,"loadError":null,"linked":["CFNetwork","CoreFoundation","Foundation"],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":0},"functions":[],"classes":[],"swift":[]}

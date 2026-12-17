@@ -1,0 +1,1 @@
+{"name":"WeatherResources","bundleId":"com.apple.weatherresources","version":"6.0","hasBinary":true,"loaded":true,"loadError":null,"linked":[],"counts":{"classes":0,"methods":0,"functions":0,"swiftTypes":1},"functions":[],"classes":[],"swift":[{"name":"MyFirstStruct","kind":"type","members":["init()"]}]}

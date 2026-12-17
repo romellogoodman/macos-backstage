@@ -1,0 +1,1 @@
+{"name":"CentauriAlphaPatchBay","bundleId":"com.apple.CentauriAlphaPatchBay","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","IOKit"],"counts":{"classes":0,"methods":0,"functions":1,"swiftTypes":0},"functions":["CentauriAlphaPatchBayCopyData"],"classes":[],"swift":[]}

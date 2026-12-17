@@ -1,0 +1,1 @@
+{"name":"PhoneNumbers","bundleId":"com.apple.PhoneNumbers","version":"1.0","hasBinary":true,"loaded":true,"loadError":null,"linked":["CoreFoundation","Foundation"],"counts":{"classes":0,"methods":0,"functions":3,"swiftTypes":0},"functions":["PhoneNumbersVersionNumber","PhoneNumbersVersionString","pn_default_log"],"classes":[],"swift":[]}

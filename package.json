@@ -1,0 +1,16 @@
+{
+  "name": "macos-backstage",
+  "private": true,
+  "type": "module",
+  "description": "A browsable reference to the private frameworks inside macOS.",
+  "scripts": {
+    "build": "node --max-old-space-size=8192 scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "extract": "node extract/extract.mjs && node --max-old-space-size=8192 extract/compact.mjs",
+    "samples": "zsh scripts/run-samples.sh"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.11.1",
+    "marked": "^16.0.0"
+  }
+}

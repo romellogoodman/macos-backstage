@@ -1,0 +1,1 @@
+{"name":"AppleSplatRendering","bundleId":"com.apple.AppleSplatRendering","version":"20","hasBinary":true,"loaded":true,"loadError":null,"linked":["Foundation"],"counts":{"classes":0,"methods":0,"functions":2,"swiftTypes":0},"functions":["AppleSplatRenderingVersionNumber","AppleSplatRenderingVersionString"],"classes":[],"swift":[]}
