@@ -140,11 +140,33 @@ if (topics) {
 }
 
 // ---- copy buttons ----
+// Copy buttons: the code block they sit on, a fixed prompt, or a file fetched from the site.
+const copied = (button) => {
+  const label = button.dataset.label ?? (button.dataset.label = button.textContent);
+  button.textContent = "Copied";
+  setTimeout(() => (button.textContent = label), 1500);
+};
 for (const button of document.querySelectorAll("[data-copy]")) {
   button.addEventListener("click", async () => {
-    const code = button.closest(".sample").querySelector("pre").innerText;
-    await navigator.clipboard.writeText(code);
-    button.textContent = "Copied";
-    setTimeout(() => (button.textContent = "Copy"), 1500);
+    await navigator.clipboard.writeText(button.closest(".sample").querySelector("pre").innerText);
+    copied(button);
+  });
+}
+for (const button of document.querySelectorAll("[data-copy-text]")) {
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.dataset.copyText);
+    copied(button);
+  });
+}
+for (const button of document.querySelectorAll("[data-copy-url]")) {
+  button.addEventListener("click", async () => {
+    // Safari only allows a clipboard write after a fetch if it's given the pending text as a promise.
+    const text = fetch(button.dataset.copyUrl).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((t) => new Blob([t], { type: "text/plain" })) })]);
+    } catch {
+      await navigator.clipboard.writeText(await text);
+    }
+    copied(button);
   });
 }

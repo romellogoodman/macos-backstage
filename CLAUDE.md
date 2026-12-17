@@ -10,6 +10,7 @@ Unofficial reference site for the ~2,500 private frameworks in macOS (`/System/L
 - `data/os.json` – macOS version/build the data came from
 - `guides/<Framework>.md` + `samples/<Framework>/main.{swift,m,c}` – the tested guides
 - `scripts/build.mjs` – the whole site generator: plain template strings, `marked` + `highlight.js`, writes `dist/` (ignored). No framework; keep it that way.
+  It also writes the agent-facing files: `/llms.txt`, `/frameworks/llms.txt`, `/guides/llms.txt` and a `/frameworks/<Name>.md` twin of every framework page.
 - `site/assets/` – hand-written `style.css` and `app.js` (search, filters, lazy symbol browser), copied into `dist/`
 
 ## Verify a change

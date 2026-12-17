@@ -10,6 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const OS = JSON.parse(readFileSync(join(ROOT, "data/os.json"), "utf8")); // { name, version, build }
 const REPO = "https://github.com/romellogoodman/macos-backstage";
+const SITE = "https://backstage.romellogoodman.com";
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, "api"), { recursive: true });
@@ -288,6 +289,48 @@ const frameworkChangesHtml = (name) => {
     </section>`;
 };
 
+// ---------- for coding agents ----------
+// Every framework page has a Markdown twin at /frameworks/<Name>.md, and /llms.txt is the index.
+// Method signatures stay in /api/<Name>.json: as Markdown they would double the size of the site.
+const LANG = { ".swift": "swift", ".m": "objc", ".c": "c" };
+const frameworkPrompt = (name, g) =>
+  `I want to use the private macOS framework ${name} from my own code. Read ${SITE}/frameworks/${name}.md first: it lists every class, Swift type and C symbol ${name} exports on macOS ${OS.version}` +
+  (g ? `, and has a guide with sample code that was compiled and run there.` : `. Its one-line description was inferred by a language model from symbol names, so trust the symbols over it.`) +
+  ` Method signatures for each class are in ${SITE}/api/${name}.json.\n\nPrivate frameworks have no headers and can change in any macOS update. Load it with dlopen, declare only what you call, and treat any signature not used in a tested sample as a guess to check before relying on it.`;
+const agentPrompt = `When a task needs a private macOS framework (anything in /System/Library/PrivateFrameworks), look it up on Backstage first. ${SITE}/llms.txt explains the site. Each framework has a Markdown page at ${SITE}/frameworks/<Name>.md with every class, Swift type and C symbol it exports, and the ones with a guide include sample code that was compiled and run. Method signatures are in ${SITE}/api/<Name>.json. Prefer calls used in a tested sample, and treat everything else as unverified until you've tried it.`;
+const guideMarkdown = (g, heading = "##") => {
+  const sample = join(ROOT, "samples", g.sample);
+  return `${heading} Guide: ${g.title}
+
+${g.status === "works" ? `Sample tested on macOS ${g.tested}.` : `Limited: parts of this framework didn't work when tested on macOS ${g.tested}; the guide says which.`} Side effects: ${g.sideEffects}
+
+${g.body.trim().replace(/^(#{2,})/gm, (h) => (heading === "##" ? h + "#" : h + "##").slice(0, 6))}
+
+${heading}# Sample code (${g.sample.split("/").pop()})
+
+\`\`\`${LANG[extname(sample)]}
+${readFileSync(sample, "utf8").trimEnd()}
+\`\`\`
+`;
+};
+const frameworkMarkdown = (name, d, s, g, functions, swiftTypes) => {
+  const lines = [`# ${name}`, "", `> ${g ? g.blurb : s?.summary ?? `${name}, a private macOS framework.`}`, ""];
+  lines.push(`Private framework at \`/System/Library/PrivateFrameworks/${name}.framework\`, read from macOS ${OS.version} (${OS.build}).${d.bundleId ? ` Bundle ID \`${d.bundleId}\`.` : ""} Loads with dlopen: ${d.loaded ? "yes" : `no (${d.loadError})`}.`);
+  if (!g && s) lines.push("", `The description above was inferred by a language model from symbol names and not checked by hand (confidence: ${s.confidence}).`);
+  lines.push("", `Web page: ${SITE}/frameworks/${name}/`, "");
+  if (g) lines.push(guideMarkdown(g));
+  lines.push("## Symbols", "", `${fmt(d.classes.length)} Objective-C classes, ${fmt(swiftTypes.length)} Swift types, ${fmt(functions.length)} C functions and globals. Method and property declarations for each class are in ${SITE}/api/${name}.json (\`classes[].n\` name, \`s\` superclass, \`pr\` properties, \`cm\` class methods, \`im\` instance methods).`);
+  if (d.classes.length) lines.push("", "### Objective-C classes", "", ...d.classes.map((c) => `- \`${c.name}\`${c.super ? ` : ${c.super}` : ""}`));
+  if (swiftTypes.length) lines.push("", "### Swift types", "", ...swiftTypes.map((t) => `- ${t.kind === "type" ? "" : t.kind + " "}\`${t.name}\``));
+  if (functions.length) lines.push("", "### C functions and globals", "", ...functions.map((f) => `- \`${f}\``));
+  return lines.join("\n") + "\n";
+};
+const promptBlock = (id, text, label = "Prompt") => `
+<div class="sample prompt">
+  <div class="sample-bar"><span>${esc(label)}</span><button type="button" data-copy>Copy prompt</button></div>
+  <pre class="code" id="${id}"><code>${esc(text)}</code></pre>
+</div>`;
+
 // ---------- framework pages ----------
 const searchIndex = [];
 for (const meta of index) {
@@ -365,6 +408,8 @@ for (const meta of index) {
   </article>
   <aside class="doc-side">
     <dl>
+      <dt>Use with a coding agent</dt>
+      <dd class="agent-links"><a href="/frameworks/${esc(meta.name)}.md">Open as Markdown</a><br><button type="button" class="textbutton" data-copy-url="/frameworks/${esc(meta.name)}.md">Copy Markdown</button><br><button type="button" class="textbutton" data-copy-text="${esc(frameworkPrompt(meta.name, g))}">Copy prompt</button></dd>
       ${s ? `<dt>Area</dt><dd><a href="/frameworks/?area=${esc(s.area)}">${esc(AREAS[s.area] ?? s.area)}</a></dd>` : ""}
       ${s ? `<dt>Usable?</dt><dd>${usabilityTag(s.usability)}<br><span class="muted">${esc(USABILITY[s.usability]?.[1] ?? "")}${g ? "" : " (inferred)"}</span></dd>` : ""}
       ${d.bundleId ? `<dt>Bundle ID</dt><dd><code>${esc(d.bundleId)}</code></dd>` : ""}
@@ -376,9 +421,49 @@ for (const meta of index) {
     </dl>
   </aside>
 </div>`;
+  write(`frameworks/${meta.name}.md`, frameworkMarkdown(meta.name, d, s, g, functions, swiftTypes));
   write(`frameworks/${meta.name}/index.html`, page({ title: `${meta.name} · Backstage`, description: g ? g.blurb : s?.summary ?? `${meta.name}, a private macOS framework`, body, path: "/frameworks/x" }));
 }
 writeFileSync(join(DIST, "search.json"), JSON.stringify(searchIndex));
+
+// llms.txt: the index an agent starts from, plus every framework in one line and every guide in full.
+const guidesByTitle = [...guides.values()].sort((a, b) => a.title.localeCompare(b.title));
+write("llms.txt", `# Backstage
+
+> Unofficial reference for the ${fmt(index.length)} private frameworks in macOS ${OS.version} (${OS.build}), the ones in /System/Library/PrivateFrameworks: every class, method, C function and Swift type they export, with ${guidesByTitle.length} hand-written guides whose sample code was compiled and run. Not made or endorsed by Apple.
+
+How much to trust what you read here:
+
+- Symbol lists and method signatures were read from the frameworks themselves, so the names are real. Signatures come from Objective-C type encodings, which don't name arguments or say what an id is.
+- Guides were tested: the calls their samples make were run on the macOS version each guide lists. Other calls a guide names are described from their names.
+- One-line descriptions on framework pages without a guide were inferred by a language model from symbol names and not checked.
+- Private frameworks have no headers, can change in any macOS update, and many need entitlements a normal app can't have.
+
+## Files
+
+- [All frameworks](${SITE}/frameworks/llms.txt): one line per framework, with its description and whether it has a guide
+- [All guides](${SITE}/guides/llms.txt): every guide in full, with its sample code, in one file
+- Each framework: ${SITE}/frameworks/<Name>.md has its symbols (and its guide, if it has one); ${SITE}/api/<Name>.json has method and property declarations for each class
+
+## Guides
+
+${guidesByTitle.map((g) => `- [${g.title}](${SITE}/frameworks/${g.framework}.md) (${g.framework}${g.status === "works" ? "" : ", limited"}): ${g.blurb}`).join("\n")}
+`);
+write("frameworks/llms.txt", `# Backstage: all ${fmt(index.length)} private frameworks in macOS ${OS.version}
+
+> One line each: the framework's Markdown page and what it's for. Descriptions marked (inferred) were written by a language model from symbol names and not checked. Start at ${SITE}/llms.txt for how to use this site.
+
+${index.map(({ name }) => {
+  const g = guides.get(name);
+  const s = summaries.get(name);
+  return `- [${name}](${SITE}/frameworks/${name}.md)${g ? ` (guide: ${g.title})` : ""}: ${g ? g.blurb : s ? `${s.summary} (inferred)` : "no description"}`;
+}).join("\n")}
+`);
+write("guides/llms.txt", `# Backstage: all ${guidesByTitle.length} guides
+
+> Every guide in full, with its sample code. Each was tested on the macOS version it lists. Start at ${SITE}/llms.txt for how to use this site.
+
+${guidesByTitle.map((g) => `# ${g.framework}\n\n> ${g.blurb}\n\nWeb page: ${SITE}/frameworks/${g.framework}/\n\n${guideMarkdown(g)}`).join("\n---\n\n")}`);
 
 // ---------- home ----------
 const guideList = [...guides.values()].sort((a, b) => a.title.localeCompare(b.title));
@@ -414,6 +499,12 @@ write(
       )
       .join("")}
   </ul>
+</section>
+
+<section class="home-section" id="agents">
+  <h2>Use with a coding agent</h2>
+  <p class="section-sub">Give your agent <a href="/llms.txt">${SITE.replace("https://", "")}/llms.txt</a>, or paste this into its instructions (AGENTS.md or CLAUDE.md). Every framework page also has a Markdown version and its own prompt.</p>
+  ${promptBlock("agent-prompt", agentPrompt)}
 </section>
 
 <section class="home-section">

@@ -45,6 +45,12 @@ npm run samples    # compile, run and check every sample against samples/*/expec
 2. Write `guides/<Framework>.md` with the front matter used by the existing guides. In example output, replace anything specific to your Mac (model, serials, installed apps, settings, device IDs) with placeholders.
 3. `npm run build` and check the page.
 
+
+## For coding agents
+
+- `/llms.txt` explains the site and lists the guides; `/frameworks/llms.txt` is every framework in one line; `/guides/llms.txt` is every guide in full.
+- Every framework page has a Markdown twin at `/frameworks/<Name>.md` (its guide and symbol lists) and a copyable prompt. Method signatures stay in `/api/<Name>.json`.
+
 ## License
 
 MIT for the code, guides and samples. The symbol names in `data/` are read from Apple's frameworks and belong to Apple.

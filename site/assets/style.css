@@ -83,6 +83,10 @@ main { min-height: 70vh; }
 .doc-side dt { font-weight: 600; margin-top: 16px; }
 .doc-side dd { margin: 4px 0 0; overflow-wrap: anywhere; }
 .doc-side .links a { margin-right: 6px; display: inline-block; }
+.textbutton { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
+.textbutton:hover { text-decoration: underline; }
+.agent-links { line-height: 1.7; }
+.prompt pre code { white-space: pre-wrap; }
 .muted { color: var(--muted); }
 
 .guide { margin-top: 24px; }
