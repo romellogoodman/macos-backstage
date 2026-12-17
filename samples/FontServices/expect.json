@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^asset type: com\\.apple\\.MobileAsset\\.Font\\d+$", "why": "The font asset type key no longer names a com.apple.MobileAsset.Font<N> catalog, so the key variable or the catalog changed." },
+    { "match": "^max supported compatibility version: ([1-9]\\d*)$", "min": 1, "max": 100, "why": "FSGetMaxSupportedFontAssetCompatibilityVersion no longer returns a small positive number, so its signature probably changed." },
+    { "match": "^assets: ([1-9]\\d*)$", "min": 1, "max": 100000, "severity": "warn", "why": "FSGetAllFontAssets returned an empty catalog. This can also happen on a Mac that has never fetched the font catalog." },
+    { "match": "^fonts: \\d+ in \\d+ families$", "why": "The FontInfo array of each asset is no longer readable under kFSFontAssetFontInfoKey." },
+    { "match": "^largest downloads:\\n  \\S.* \\d+\\.\\d MB  \\(\\d+ fonts?\\)", "severity": "warn", "why": "No asset exposes a family name, PostScript name and download size." }
+  ]
+}

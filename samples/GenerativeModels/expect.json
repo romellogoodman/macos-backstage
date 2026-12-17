@@ -1,0 +1,11 @@
+{
+  "rules": [
+    { "match": "^device eligible: (yes|no)$", "why": "GMAvailabilityWrapper.isDeviceEligible no longer returns a plain BOOL, or the class is gone." },
+    { "match": "^okay to have assets: (yes|no)$", "why": "GMAvailabilityWrapper.isOkayToHaveAsset no longer returns a plain BOOL." },
+    { "match": "^settings use cases: ([1-9]\\d*)$", "min": 1, "max": 50, "why": "desiredUseCaseIdentifiersSettings returns no use cases, so there is nothing to query." },
+    { "match": "^settings use case #\\d\\s+current=[0-2] ", "why": "currentWithUseCaseIdentifiers:language: no longer returns a small integer for the Settings use cases." },
+    { "match": "^made-up use case\\s+current=[0-2] ", "why": "currentWithUseCaseIdentifiers:language: no longer returns a small integer for an unknown use case." },
+    { "match": "^made-up use case\\s+current=2 ", "severity": "warn", "why": "An unknown use case no longer reads as 2, so the meaning of the values may have changed." },
+    { "absent": "not found", "why": "GenerativeModels.framework no longer exposes GMAvailabilityWrapper." }
+  ]
+}

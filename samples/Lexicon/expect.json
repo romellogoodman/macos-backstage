@@ -1,0 +1,18 @@
+{
+  "rules": [
+    { "match": "^language identifier knows (\\d+) locales$", "min": 1, "max": 1000, "why": "LXLanguageIdentifier.availableLocales is empty, so the class no longer loads its language data." },
+    { "match": "^English\\s+-> en\\b", "why": "English text is no longer identified as English first." },
+    { "match": "^French\\s+-> fr\\b", "why": "French text is no longer identified as French first." },
+    { "match": "^Spanish\\s+-> es\\b", "why": "Spanish text is no longer identified as Spanish first." },
+    { "match": "^German\\s+-> de\\b", "why": "German text is no longer identified as German first." },
+    { "match": "^Japanese\\s+-> ja\\b", "why": "Japanese text is no longer identified as Japanese first." },
+    { "match": "^hello\\s+en-US\\s+valid$", "why": "LXLexiconChecker rejects the word \"hello\" in en-US." },
+    { "match": "^helo\\s+en-US\\s+invalid$", "why": "LXLexiconChecker accepts the misspelling \"helo\" in en-US." },
+    { "match": "^colour\\s+en-US\\s+invalid$", "why": "The British spelling \"colour\" is accepted in en-US, so the checker no longer distinguishes regional spellings." },
+    { "match": "^colour\\s+en-GB\\s+valid$", "why": "The British spelling \"colour\" is rejected in en-GB." },
+    { "match": "^bonjour\\s+fr-FR\\s+valid$", "why": "A French word is rejected in fr-FR." },
+    { "match": "^asdfgh\\s+fr-FR\\s+invalid$", "why": "A nonsense string is accepted in fr-FR." },
+    { "match": "with allowlist: valid$", "why": "The allowlist argument no longer makes extra strings valid." },
+    { "match": "^empty locales: .*NSLocale", "why": "An empty locales array is no longer rejected with the NSLocale error message." }
+  ]
+}

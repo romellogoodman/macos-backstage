@@ -1,0 +1,25 @@
+{
+  "rules": [
+    { "match": "^true\\s+-> 01 \\(status 0\\)$", "why": "OPACKEncoderCreateData no longer encodes true as 0x01, so the OPACK byte layout or the function signature changed." },
+    { "match": "^false\\s+-> 02 \\(status 0\\)$", "why": "false is no longer encoded as 0x02." },
+    { "match": "^null\\s+-> 04 \\(status 0\\)$", "why": "NSNull is no longer encoded as 0x04." },
+    { "match": "^39\\s+-> 2f \\(status 0\\)$", "why": "Small integers are no longer encoded as 0x08 + value in one byte." },
+    { "match": "^40\\s+-> 3028 \\(status 0\\)$", "why": "Integers above 39 are no longer encoded as 0x30 plus one byte." },
+    { "match": "^256\\s+-> 310001 \\(status 0\\)$", "why": "Integers above 255 are no longer encoded as 0x31 plus two little-endian bytes." },
+    { "match": "^1\\.5\\s+-> 36000000000000f83f \\(status 0\\)$", "why": "Doubles are no longer encoded as 0x36 plus eight little-endian bytes." },
+    { "match": "^\"hello\"\\s+-> 4568656c6c6f \\(status 0\\)$", "why": "Short strings are no longer encoded as 0x40 + length followed by UTF-8." },
+    { "match": "^\\[1, 2, 3\\]\\s+-> d3090a0b \\(status 0\\)$", "why": "Arrays are no longer encoded as 0xd0 + count followed by the elements." },
+    { "match": "^\\{\"a\": 1\\}\\s+-> e1416109 \\(status 0\\)$", "why": "Dictionaries are no longer encoded as 0xe0 + count followed by key/value pairs." },
+    { "match": "^data de ad\\s+-> 72dead \\(status 0\\)$", "why": "Short data is no longer encoded as 0x70 + length followed by the bytes." },
+    { "match": "^date 1000s after 2001\\s+-> 060000000000408f40 \\(status 0\\)$", "why": "Dates are no longer encoded as 0x06 plus a double of seconds since 2001-01-01." },
+    { "match": "^decoded with OPACKDecodeBytes equals original: yes \\(status 0\\)$", "why": "A mixed dictionary no longer survives an encode/decode round trip through OPACKDecodeBytes." },
+    { "match": "^decoded with OPACKDecodeData equals original: yes \\(status 0\\)$", "why": "A mixed dictionary no longer survives an encode/decode round trip through OPACKDecodeData." },
+    { "match": "^uuid: 17 bytes, first byte 05", "why": "UUIDs are no longer encoded as 0x05 plus 16 bytes." },
+    { "match": "^estimate for \\{\"a\": 1\\}: 4, actual: 4$", "why": "OPACKEstimateEncodedSize no longer matches the real size for a tiny dictionary." },
+    { "match": "^decode garbage: NULL, status -\\d+$", "why": "Decoding invalid bytes no longer returns NULL with a negative status." },
+    { "match": "^decode truncated string: NULL, status -\\d+$", "why": "Decoding a truncated string no longer returns NULL with a negative status." },
+    { "match": "^encode an NSURL: NULL, status -\\d+$", "why": "Encoding an unsupported type (NSURL) no longer fails with a negative status." },
+    { "match": "^decode garbage: NULL, status -6735$", "severity": "warn", "why": "The OSStatus for undecodable bytes changed from -6735." },
+    { "match": "^decode truncated string: NULL, status -6750$", "severity": "warn", "why": "The OSStatus for truncated input changed from -6750." }
+  ]
+}

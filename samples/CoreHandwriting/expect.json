@@ -1,0 +1,20 @@
+{
+  "rules": [
+    { "match": "^1 \\+ 2\\s+= 3\\s+as 1 \\+ 2$", "why": "CHLatexParser no longer parses and evaluates \"1 + 2\". The grammar file may have moved or the normalized-LaTeX input format changed." },
+    { "match": "^2 \\+ 3 \\\\times 4\\s+= 14\\s", "why": "Operator precedence is wrong or multiplication is no longer evaluated." },
+    { "match": "^\\( 1 \\+ 2 \\) \\\\times 3\\s+= 9\\s+as \\(1 \\+ 2\\) \\\\times 3$", "why": "Parentheses are no longer parsed or re-printed as LaTeX." },
+    { "match": "^7 \\\\div 2\\s+= 3\\.5\\s", "why": "Division no longer evaluates to a fractional result." },
+    { "match": "^\\\\frac \\{ 1 \\} \\{ 4 \\} \\+ \\\\frac \\{ 1 \\} \\{ 4 \\}\\s+= 0\\.5\\s+as \\\\frac\\{1\\}\\{4\\} \\+ \\\\frac\\{1\\}\\{4\\}$", "why": "\\frac is no longer parsed and evaluated." },
+    { "match": "^\\\\sqrt \\{ 16 \\}\\s+= 4\\s", "why": "\\sqrt is no longer evaluated." },
+    { "match": "^2 \\^ \\{ 10 \\}\\s+= 1024\\s", "why": "Exponents are no longer evaluated." },
+    { "match": "^3 \\. 5 \\+ 1\\s+= 4\\.5\\s+as 3\\.5 \\+ 1$", "why": "Decimal numbers given as separate tokens are no longer joined." },
+    { "match": "evaluation=nil function=pow\\(x,2\\)\\+1, x=3 gives 10$", "why": "Expressions with variables no longer produce a function form or evaluate with a variable dictionary." },
+    { "match": "^\"1 \\+\" parses to 0 trees$", "why": "An incomplete expression now parses to a tree." },
+    { "match": "^hello\\s+Latn=5\\s+single script code 25$", "why": "CHTextScriptUtilities no longer reports Latin (ISO 15924 Latn, ICU code 25) for plain English." },
+    { "match": "^こんにちは\\s+Hira=5\\s+single script code 20$", "why": "Hiragana is no longer detected." },
+    { "match": "^привет\\s+Cyrl=6\\s+single script code 8$", "why": "Cyrillic is no longer detected." },
+    { "match": "^مرحبا\\s+Arab=5\\s+single script code 2$", "why": "Arabic is no longer detected." },
+    { "match": "^hello мир\\s+.*single script code -1$", "why": "Mixed-script text no longer returns -1 from singleScriptCodeForString:." },
+    { "match": "^emoji: yes$", "why": "isCharacterEmoji: no longer recognises an emoji." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "rules": [
+    { "match": "^name: \\S+$", "why": "VMUProcessDescription no longer reports a process name for the current task." },
+    { "match": "^pid matches getpid\\(\\): yes$", "why": "VMUProcessDescription -pid no longer matches getpid(), so initWithPid:orTask: with a task port stopped describing this process." },
+    { "match": "^parent pid matches getppid\\(\\): yes$", "why": "VMUProcessDescription -parentPid no longer matches getppid()." },
+    { "match": "^64-bit: yes, translated: no$", "severity": "warn", "why": "The sample process wasn't reported as a native 64-bit process. Expected on Apple silicon, but a Rosetta run would differ." },
+    { "match": "^executable path ends with the binary name: yes$", "why": "executablePath no longer ends with the process name." },
+    { "match": "^footprint grew by \\d+ MB after touching 64 MB: plausible$", "why": "physicalFootprint didn't grow by about 64 MB after touching 64 MB, so the property is no longer a live reading. It reads 0 until -description has been called." },
+    { "match": "^footprint within 1 MB of task_info\\(TASK_VM_INFO\\): yes$", "why": "physicalFootprint no longer agrees with the kernel's phys_footprint for this process." },
+    { "match": "^peak >= current: yes$", "why": "physicalFootprintPeak is lower than the current footprint." },
+    { "match": "^  Process$", "why": "processDescriptionHeader no longer starts with a Process line." },
+    { "match": "^  Path$", "why": "processDescriptionHeader no longer has a Path line." },
+    { "match": "^  Code Type$", "why": "processDescriptionHeader no longer has a Code Type line." },
+    { "match": "^running processes: more than 10$", "why": "VMUProcInfo +getProcessIds returned (almost) nothing." },
+    { "match": "^this process is in the list: yes$", "why": "VMUProcInfo +getProcessIds doesn't include the current process." },
+    { "match": "^VMUProcInfo for self: name matches=yes ppid matches=yes running=yes machO=yes$", "why": "VMUProcInfo no longer describes the current process correctly." }
+  ]
+}
