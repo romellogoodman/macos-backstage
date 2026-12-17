@@ -15,7 +15,7 @@ Unofficial reference site for the ~2,500 private frameworks in macOS (`/System/L
 ## Verify a change
 
 - `npm run build` (≈3 s), then `npm run serve` and look at the affected pages on http://localhost:4321
-- Sample code: `npm run samples [Name…]` compiles and runs samples on this Mac (macOS + Xcode tools only)
+- Sample code: `npm run samples [Name…]` compiles, runs and checks samples against their `expect.json` (macOS + Xcode tools only)
 
 ## Rules that always apply
 
@@ -26,3 +26,4 @@ Unofficial reference site for the ~2,500 private frameworks in macOS (`/System/L
 ## More
 
 - `agent_docs/guides.md` – how to add or change a guide and its sample
+- `agent_docs/new-macos-release.md` – re-extracting, diffing and re-testing when a new macOS version ships

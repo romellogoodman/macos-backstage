@@ -7,7 +7,10 @@
     "build": "node --max-old-space-size=8192 scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "extract": "node extract/extract.mjs && node --max-old-space-size=8192 extract/compact.mjs",
-    "samples": "node scripts/run-samples.mjs"
+    "samples": "node scripts/run-samples.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "diff": "node scripts/diff.mjs",
+    "summarize": "node scripts/summarize.mjs"
   },
   "devDependencies": {
     "highlight.js": "^11.11.1",

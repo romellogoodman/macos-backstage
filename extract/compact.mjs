@@ -103,6 +103,9 @@ for (const file of files) {
   index.push({ name: rec.name, bundleId: rec.bundleId, loaded: rec.loaded, hasBinary: rec.hasBinary, counts: rec.counts });
 }
 writeFileSync(join(ROOT, "data/index.json"), JSON.stringify(index, null, 0));
+// Record which macOS the data came from; the snapshot, diff and site all read it.
+const sw = (flag) => execFileSync("sw_vers", [flag], { encoding: "utf8" }).trim();
+writeFileSync(join(ROOT, "data/os.json"), JSON.stringify({ name: "macOS", version: sw("-productVersion"), build: sw("-buildVersion") }) + "\n");
 console.log(`${index.length} frameworks, ${(total / 1e6).toFixed(1)} MB compact`);
 
 const { writeSnapshot } = await import("../scripts/snapshot.mjs");
