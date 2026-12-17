@@ -1,0 +1,15 @@
+{
+  "rules": [
+    { "match": "^results: ([1-9]\\d*)$", "min": 6, "why": "DDScannerService +scanString: returned fewer than the six detections the fixed text contains, so the class, selector or scanner defaults changed." },
+    { "match": "^  DateTime +\\d+\\+\\d+ ", "why": "No DateTime result for 'December 25, 2030 at 3:30pm'." },
+    { "match": "^      resolves to 2030-12-25 15:30 UTC \\(all day: no\\)$", "why": "dateFromReferenceDate:… did not resolve the explicit date to 2030-12-25 15:30 UTC." },
+    { "match": "^  FullAddress ", "why": "No FullAddress result." },
+    { "match": "^      street 1 Infinite Loop \\| city Cupertino \\| state CA \\| zip 95014$", "why": "getStreet:city:state:zip:country: did not split the address." },
+    { "match": "^  PhoneNumber ", "why": "No PhoneNumber result." },
+    { "match": "^  HttpURL ", "why": "No HttpURL result." },
+    { "match": "^  Email ", "why": "No Email result." },
+    { "match": "^      tracking number 1Z999AA10123456784, carrier UPS$", "why": "Tracking number or carrier not detected." },
+    { "match": "^      flight 837, airline UA$", "why": "Flight number not detected." },
+    { "match": "^      resolves to 2030-06-02 12:00 UTC \\(all day: yes\\)$", "why": "'tomorrow' did not resolve relative to the reference date." }
+  ]
+}

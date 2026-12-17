@@ -1,0 +1,7 @@
+{
+  "rules": [
+    { "match": "^subscribe: status 0, handle returned$", "why": "AMDeviceNotificationSubscribe failed. The signature changed or usbmuxd isn't reachable." },
+    { "match": "^devices reported: \\d+ connected, \\d+ disconnected, \\d+ other$", "why": "The event summary is missing." },
+    { "match": "^unsubscribe: \\d+ notice\\(s\\) delivered while stopping$", "why": "AMDeviceNotificationUnsubscribe didn't return." }
+  ]
+}

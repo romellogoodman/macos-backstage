@@ -1,0 +1,11 @@
+{
+  "rules": [
+    { "match": "^subscribed: tcp yes, udp yes$", "why": "NWStatisticsManager addAllTCP:/addAllUDP: failed. The class or selectors changed, or the nstat kernel control socket is unavailable." },
+    { "match": "^own loopback flows: ([1-9]\\d*)$", "min": 2, "why": "The manager never reported this process's own loopback TCP connections (client and accepted side), so source delivery is broken." },
+    { "match": "^after first refresh:  sent 4000, received 4000$", "why": "Byte counts for the loopback pair don't match the 4000 bytes sent." },
+    { "match": "^after second refresh: sent 64000, received 64000$", "why": "queryAll: did not refresh the counters after a further 60000 bytes." },
+    { "match": "^change: sent \\+60000, received \\+60000$", "why": "Counter deltas don't equal the bytes sent between the two refreshes." },
+    { "match": "^sources: (\\d+) tcp, \\d+ udp, \\d+ process\\(es\\)$", "min": 2, "why": "Fewer TCP sources than our own loopback pair." },
+    { "match": "^process +flows +rx bytes +tx bytes$", "why": "The per-process table is missing." }
+  ]
+}

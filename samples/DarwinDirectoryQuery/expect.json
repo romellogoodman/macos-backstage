@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "^root: uid 0, group 0, full name \"[^\"]+\", home /var/root, shell \\S+$", "why": "DDQUser userWithName:@\"root\" didn't return the root account (uid 0, group 0, home /var/root)." },
+    { "match": "^userWithUID:0 -> root$", "why": "userWithUID: lookup disagrees with userWithName:." },
+    { "match": "^groupWithGID:0 -> wheel$", "why": "groupWithGID:0 didn't return wheel." },
+    { "match": "^unknown name -> nil$", "why": "A lookup of a nonexistent user didn't return nil." },
+    { "match": "^allUsers: ([1-9]\\d*) records, 0 disagree with getpwuid$", "min": 10, "why": "allUsers is empty or its records disagree with getpwuid (name, home or shell)." },
+    { "match": "^allGroups: ([1-9]\\d*) records, 0 disagree with getgrgid$", "min": 10, "why": "allGroups is empty or its records disagree with getgrgid." }
+  ]
+}

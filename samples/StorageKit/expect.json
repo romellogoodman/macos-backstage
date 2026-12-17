@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "match": "^disks: ([1-9]\\d*) known, [1-9]\\d* visible$", "min": 1, "why": "+[SKManager syncSharedManager] returned no disks, so the storage daemon didn't answer or the selector changed. (Plain +sharedManager returns an empty list if called right away.)" },
+    { "match": "^  SK\\w*Disk +[1-9]\\d*$", "count": { "min": 1 }, "why": "No SK*Disk classes were reported for the known disks." },
+    { "match": "^\\S+ +\\S+ +(internal|external) +(yes|no) ", "count": { "min": 1 }, "why": "The visible-volume table is empty." },
+    { "match": "^statfs cross-check: ([1-9]\\d*) of [1-9]\\d* mounted volumes have total size equal to statfs$", "min": 1, "why": "No volume's totalSpace matches statfs(2), so the size properties are wrong or unit-changed." },
+    { "absent": "total differs", "severity": "warn", "why": "A mounted volume's totalSpace differs from statfs; the property may mean something else for that volume type." }
+  ]
+}
