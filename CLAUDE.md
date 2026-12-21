@@ -28,3 +28,7 @@ Unofficial reference site for the ~2,500 private frameworks in macOS (`/System/L
 
 - `agent_docs/guides.md` – how to add or change a guide and its sample
 - `agent_docs/new-macos-release.md` – re-extracting, diffing and re-testing when a new macOS version ships
+
+## Done
+
+A change is done when `bash scripts/check.sh` passes; a Stop hook runs it at the end of each turn and sends failures back. Before saying a change works, follow the `verify` skill to exercise it for real.
